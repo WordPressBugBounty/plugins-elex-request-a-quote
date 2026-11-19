@@ -319,7 +319,144 @@
 				</div>
 			</div>
 
-			<!-- Role Based Filter -->
+			<!--Minimum Product Quantity allowed in the quote list  -->
+			<div class="row mb-3 align-items-center">
+				<div class=" col-lg-4 col-md-6 ">
+					<div class="d-flex justify-content-between align-items-center gap-2">
+						<h6 class="mb-0"><?php esc_html_e( 'Minimum Quantity', 'elex-request-a-quote' ); ?>
+						<span class="elex_raq_go_premium_color">
+							<?php
+							esc_html_e( '[Premium]', 'elex-request-a-quote' );
+							?>
+						</span>
+						</h6>
+						<div type="button" class="" data-bs-toggle="tooltip" data-bs-placement="top"
+							title="<?php esc_html_e('Minimum product quantity allowed in the quote list.', 'elex-request-a-quote'); ?>"
+							>
+							<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26"
+								viewBox="0 0 26 26">
+								<g id="tt" transform="translate(-384 -226)">
+									<g id="Ellipse_1" data-name="Ellipse 1"
+										transform="translate(384 226)" fill="#f5f5f5" stroke="#000"
+										stroke-width="1">
+										<circle cx="13" cy="13" r="13" stroke="none" />
+										<circle cx="13" cy="13" r="12.5" fill="none" />
+									</g>
+									<text id="_" data-name="?" transform="translate(392 247)"
+										font-size="20" font-family="Roboto-Bold, Roboto"
+										font-weight="700">
+										<tspan x="0" y="0">?</tspan>
+									</text>
+								</g>
+							</svg>
+						</div>
+					</div>
+				</div>
+				<div class=" col-lg-8 col-md-6 ">
+					<div class="row">
+						<div class="col-xl-6 col-lg-9 col-md-12">
+							<input type="number" disabled
+								name=""
+								min="0"
+								class="disbled_field form-control border-2 border-secondary" style="width:100% !important"
+								value="">
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!--Maximum Product Quantity allowed in the quote list  -->
+			<div class="row mb-3 align-items-center">
+				<div class=" col-lg-4 col-md-6 ">
+					<div class="d-flex justify-content-between align-items-center gap-2">
+						<h6 class="mb-0"><?php esc_html_e( 'Maximum Quantity', 'elex-request-a-quote' ); ?>
+						<span class="elex_raq_go_premium_color">
+							<?php
+							esc_html_e( '[Premium]', 'elex-request-a-quote' );
+							?>
+						</span>
+						</h6>
+						<div type="button" class="" data-bs-toggle="tooltip" data-bs-placement="top"
+							title="<?php esc_html_e('Maximum product quantity allowed in the quote list.', 'elex-request-a-quote'); ?>"
+							>
+							<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26"
+								viewBox="0 0 26 26">
+								<g id="tt" transform="translate(-384 -226)">
+									<g id="Ellipse_1" data-name="Ellipse 1"
+										transform="translate(384 226)" fill="#f5f5f5" stroke="#000"
+										stroke-width="1">
+										<circle cx="13" cy="13" r="13" stroke="none" />
+										<circle cx="13" cy="13" r="12.5" fill="none" />
+									</g>
+									<text id="_" data-name="?" transform="translate(392 247)"
+										font-size="20" font-family="Roboto-Bold, Roboto"
+										font-weight="700">
+										<tspan x="0" y="0">?</tspan>
+									</text>
+								</g>
+							</svg>
+						</div>
+					</div>
+				</div>
+				<div class=" col-lg-8 col-md-6 ">
+					<div class="row">
+						<div class="col-xl-6 col-lg-9 col-md-12">
+							<input type="number" disabled
+								name=""
+								min="0"
+								class="disbled_field form-control border-2 border-secondary" style="width:100% !important"
+								value="">
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!--Custom Text when Maximum Quantity is Exceeded  -->
+			<div class="row mb-3 align-items-center">
+				<div class=" col-lg-4 col-md-6 ">
+					<div class="d-flex justify-content-between align-items-center gap-2">
+						<h6 class="mb-0"><?php esc_html_e( 'Maximum Quantity Exceeded Text', 'elex-request-a-quote' ); ?>
+						<span class="elex_raq_go_premium_color">
+							<?php
+							esc_html_e( '[Premium]', 'elex-request-a-quote' );
+							?>
+						</span>
+						</h6>
+						<div type="button" class="" data-bs-toggle="tooltip" data-bs-placement="top"
+							title="<?php esc_html_e('Custom text displayed when the maximum quantity is exceeded.', 'elex-request-a-quote'); ?>"
+							>
+							<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26"
+								viewBox="0 0 26 26">
+								<g id="tt" transform="translate(-384 -226)">
+									<g id="Ellipse_1" data-name="Ellipse 1"
+										transform="translate(384 226)" fill="#f5f5f5" stroke="#000"
+										stroke-width="1">
+										<circle cx="13" cy="13" r="13" stroke="none" />
+										<circle cx="13" cy="13" r="12.5" fill="none" />
+									</g>
+									<text id="_" data-name="?" transform="translate(392 247)"
+										font-size="20" font-family="Roboto-Bold, Roboto"
+										font-weight="700">
+										<tspan x="0" y="0">?</tspan>
+									</text>
+								</g>
+							</svg>
+						</div>
+					</div>
+				</div>
+				<div class=" col-lg-8 col-md-6 ">
+					<div class="row">
+						<div class="col-xl-6 col-lg-9 col-md-12">
+							<input type="text" disabled
+								name=""
+								class="disbled_field form-control border-2 border-secondary" style="width:100% !important"
+								value="">
+						</div>
+					</div>
+				</div>
+			</div>
+
+		<!-- Role Based Filter -->
 			<div class="row align-items-center elex-rqust-quote-check-sec ">
 				<div class="col-12 ">
 					<div class="row mb-3">

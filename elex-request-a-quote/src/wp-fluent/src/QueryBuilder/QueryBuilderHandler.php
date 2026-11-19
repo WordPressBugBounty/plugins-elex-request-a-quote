@@ -56,7 +56,7 @@ class QueryBuilderHandler {
 	 */
 	protected $adapter;
 	protected $adapterConfig;
-	public function __construct( Connection $connection = null) {
+	public function __construct( ?Connection $connection = null) {
 		if (is_null($connection)) {
 			if (! $connection = Connection::getStoredConnection()) {
 				throw new Exception('No database connection found.', 1);
@@ -111,7 +111,7 @@ die();
 	 *
 	 * @return static
 	 */
-	public function newQuery( Connection $connection = null) {
+	public function newQuery( ?Connection $connection = null) {
 		if (is_null($connection)) {
 			$connection = $this->connection;
 		}
