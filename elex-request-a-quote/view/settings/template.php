@@ -92,7 +92,7 @@
 							<!-- Squared Logo Template -->
 							<div class="elex-rqst-quote-email-template">
 								<div class="elex-rqst-quote-email-img-container">
-									<img src="<?php echo esc_url( plugins_url( 'assets/images/temp 1.png', dirname( __DIR__ ) ) ); ?>"
+									<img src="<?php echo esc_url( plugins_url( 'assets/images/temp_1.png', dirname( __DIR__ ) ) ); ?>"
 										alt="">
 									<div class="mb-3 text-center">
 										<input value="2"
@@ -113,7 +113,7 @@
 							<!-- Rectangle Logo Template -->
 							<div class="elex-rqst-quote-email-template">
 								<div class="elex-rqst-quote-email-img-container">
-									<img src="<?php echo esc_url( plugins_url( 'assets/images/image temp.png', dirname( __DIR__ ) ) ); ?>"
+									<img src="<?php echo esc_url( plugins_url( 'assets/images/image_temp.png', dirname( __DIR__ ) ) ); ?>"
 										alt="">
 									<div class="mb-3 text-center">
 										<input value="3"
@@ -141,7 +141,7 @@
 							<!-- Non Logo Template -->
 							<div class="elex-rqst-quote-email-template">
 								<div class="elex-rqst-quote-email-img-container">
-									<img src="<?php echo esc_url( plugins_url( 'assets/images/temp 3.png', dirname( __DIR__ ) ) ); ?>"
+									<img src="<?php echo esc_url( plugins_url( 'assets/images/temp_3.png', dirname( __DIR__ ) ) ); ?>"
 										alt="">
 									<div class="mb-3 text-center">
 										<input value="1"

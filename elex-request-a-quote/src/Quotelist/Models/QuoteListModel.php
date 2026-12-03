@@ -42,11 +42,15 @@ class QuoteListModel {
 		$quote_list_id = $query->select( 'id' )->first();
 
 
-		if ( null === $quote_list_id ) {
+		if ( empty( $quote_list_id ) ) {
 			return self::add_to_quote_list( $user_id );
 		}
 
-		return $quote_list_id->id;
+		if ( is_array( $quote_list_id ) ) {
+			return isset( $quote_list_id['id'] ) ? $quote_list_id['id'] : self::add_to_quote_list( $user_id );
+		}
+
+		return is_object( $quote_list_id ) && isset( $quote_list_id->id ) ? $quote_list_id->id : self::add_to_quote_list( $user_id );
 	}
 
 
@@ -959,8 +963,11 @@ class QuoteListModel {
 	/** Add comments in order */
 	public static function elex_raq_add_order_comments( $order, $formdata ) {
 
-		if ( isset( $formdata['order_comments'] ) ) {
-			$order->add_order_note( $formdata['order_comments'] );
+		if ( isset( $formdata['order_comments'] ) && is_scalar( $formdata['order_comments'] ) ) {
+			$order_comments = esc_html( wp_strip_all_tags( (string) $formdata['order_comments'] ) );
+			if ( '' !== $order_comments ) {
+				$order->add_order_note( $order_comments );
+			}
 		} elseif ( isset( $_FILES['order_comments'] ) && ! empty( $_FILES['order_comments']['name'] ) ) {
 			$filename = sanitize_file_name( $_FILES['order_comments']['name'] );
 			$tmp_name = isset( $_FILES['order_comments']['tmp_name'] ) ? sanitize_file_name( $_FILES['order_comments']['tmp_name'] ) : '';
@@ -968,7 +975,7 @@ class QuoteListModel {
 			if ( isset( $tmp_name ) && is_uploaded_file( $tmp_name ) ) {
 
 				$elex_raq_upload_file_return = wp_upload_bits( $filename, null, file_get_contents( $tmp_name ) );
-				$order->add_order_note( wp_slash( $elex_raq_upload_file_return['url'] ) );
+				$order->add_order_note( esc_url_raw( $elex_raq_upload_file_return['url'] ) );
 			}
 		}
 	}

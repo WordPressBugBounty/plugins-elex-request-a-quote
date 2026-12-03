@@ -74,7 +74,7 @@
 									<table>
 										<tr>
 											<td>
-												<img src="https://dunnes.btxmedia.com/pws/client/images/catalogue/products/7611510/zoom/7611510_charcoal.jpg"
+												<img src="<?php echo esc_url( ELEX_RAQ_IMAGES . 'placeholder_product.png' ); ?>"
 													style="width:50px;height:50px;object-fit: cover;float: left; margin-right: 10px;"
 													alt="">
 											</td>
@@ -94,7 +94,7 @@
 									<table>
 										<tr>
 											<td>
-												<img src="https://dunnes.btxmedia.com/pws/client/images/catalogue/products/7611510/zoom/7611510_charcoal.jpg"
+												<img src="<?php echo esc_url( ELEX_RAQ_IMAGES . 'placeholder_product.png' ); ?>"
 													style="width:50px;height:50px;object-fit: cover;float: left; margin-right: 10px;"
 													alt="">
 											</td>

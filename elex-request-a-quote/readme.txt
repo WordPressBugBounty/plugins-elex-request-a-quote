@@ -4,7 +4,7 @@ Donate link:
 Tags: woocommerce request a quote, quote request, request a quote shortcode, request a quote button, request for quote.
 Requires at least: 3.0.1
 Tested up to: 7.1
-Stable tag: 2.4.2
+Stable tag: 2.4.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -66,9 +66,12 @@ We, Team ELEXtensions are a group of WordPress and WooCommerce enthusiasts with 
 
 == Changelog ==
 
+= 2.4.3 =
+* Vulnerability Issue fix
+
 = 2.4.2 =
+* Added New features
 * Tested OK with WooCommerce 11.3
-* Fixed slow order editing performance
 
 = 2.4.1 =
 * Security fix: Patched unauthenticated SQL injection (CVE-2026-14962) in find_product_in_quote() by replacing unsafe manual SQL construction and stripslashes(wpdb->prepare('%1s',...)) with properly parameterized wpdb->prepare() calls and intval() casting for all integer identifiers.
@@ -315,9 +318,12 @@ We, Team ELEXtensions are a group of WordPress and WooCommerce enthusiasts with 
 
 == Upgrade Notice ==
 
+= 2.4.3 =
+* Vulnerability Issue fix
+
 = 2.4.2 =
+* Added New features
 * Tested OK with WooCommerce 11.3
-* Fixed slow order editing performance
 
 = 2.4.1 =
 * Important security update. Fixes unauthenticated SQL injection vulnerability (CVE-2026-14962). All users should upgrade immediately.

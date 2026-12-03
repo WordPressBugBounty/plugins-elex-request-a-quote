@@ -214,20 +214,40 @@ class QuoteListController {
 
 		$post_data = map_deep( $_POST , 'sanitize_text_field' );
 
-		if ( isset( $_POST['cart_item'] ) ) {
+		$cart_items = '';
+		if ( isset( $_POST['cart_item'] ) && is_string( $_POST['cart_item'] ) ) {
 			$cart_items = map_deep( $_POST['cart_item'] , 'sanitize_text_field' );
 
 		}
 
 		parse_str( $cart_items, $formdata );// This will convert the string to array.
-		
-		foreach ( $formdata as $key => $value ) {
 
+		$form_settings = FormSettingController::get_settings();
+		$form_settings = FormSettingController::converToArray( $form_settings );
+		$form_fields   = $form_settings['fields'];
+
+		$allowed_keys  = array();
+		$default_count = 0;
+		foreach ( $form_fields as $field ) {
+			$connected_to = isset( $field['connected_to'] ) ? $field['connected_to'] : '';
+			if ( 'default' === $connected_to || '' === $connected_to ) {
+				$allowed_keys[] = ( 0 === $default_count ) ? 'default' : 'default_' . $default_count;
+				$default_count++;
+			} else {
+				$allowed_keys[] = $connected_to;
+			}
+		}
+
+		foreach ( $formdata as $key => $value ) {
+			if ( ! in_array( $key, $allowed_keys, true ) ) {
+				unset( $formdata[ $key ] );
+				continue;
+			}
 			if ( array_key_exists( $key , $post_data ) ) {
 				$formdata[ $key ] = $post_data[ $key ];
 			}
 		}
-	
+
 		$address = QuoteListModel::elex_raq_create_order_address( $formdata, $_FILES );
 		
 		$elex_raq_default_type_count = FormSettingController::get_custom_fields_count();
@@ -243,7 +263,9 @@ class QuoteListController {
 			$order_id = $order->get_id();
 
 			//Add comments to orders
+		if ( in_array( 'order_comments', $allowed_keys, true ) ) {
 			QuoteListModel::elex_raq_add_order_comments( $order, $formdata );
+		}
 			QuoteListModel::elex_raq_add_custom_fields_meta( $order, $formdata, $_FILES, $elex_raq_default_type_count );
 
 			$quote_list_id   = QuoteListModel::get_the_quote_list_id( $current_user_id );
@@ -252,10 +274,6 @@ class QuoteListController {
 			wp_send_json_error( array( 'msg' => 'No item in the quote List' ) );
 			die();
 		}
-			
-			$form_settings = FormSettingController::get_settings();
-			$form_settings = FormSettingController::converToArray( $form_settings );
-			$form_fields   = $form_settings['fields'];
 
 			$order->update_meta_data( '_elex_raq_default_form_details', $form_fields );
 			$order->update_meta_data( '_elex_raq_unique_order_key', 'elex_raq_' . $order_id );
@@ -486,7 +504,7 @@ class QuoteListController {
 		$quote_data['additional_settings'] = ListPageController::get_settings( 'additional_options', '' );
 		$quote_data['widget']              = WidgetController::get_settings();
 		$quote_data['general']             = SettingsController::get_settings();
-		$quote_data['empty_image']         = ELEX_RAQ_IMAGES . 'Frontend empty Quote list illustration.svg';
+		$quote_data['empty_image']         = ELEX_RAQ_IMAGES . 'Frontend_empty_Quote_list_illustration.svg';
 		$quote_data['default_image']       = ELEX_RAQ_IMAGES . 'Dummy-Person.jpg';
 		$quote_data['form_settings']       = $form_settings;
 		$quote_data['page_url']            = $quote_data['settings']['selected_page'];
